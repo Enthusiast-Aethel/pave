@@ -23,7 +23,9 @@ const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 
 const Loading = () => (
-  <div className="flex min-h-dvh w-full items-center justify-center bg-surface text-sm text-gray-400">Loading…</div>
+  <div className="flex min-h-dvh w-full items-center justify-center bg-surface">
+    <div className="w-8 h-8 border-2 border-brand-700 border-t-transparent rounded-full animate-spin" />
+  </div>
 );
 
 export default function App() {
