@@ -8,8 +8,8 @@ project(':capacitor-clipboard').projectDir = new File('../node_modules/@capacito
 include ':capacitor-filesystem'
 project(':capacitor-filesystem').projectDir = new File('../node_modules/@capacitor/filesystem/android')
 
-include ':capacitor-http'
-project(':capacitor-http').projectDir = new File('../node_modules/@capacitor/http/android')
+// REMOVED: capacitor-http - incompatible with AGP 8.13.0 (deprecated v0.0.2)
+// use @capacitor/http@^8.x.x when ready to use HTTP plugin
 
 include ':capacitor-local-notifications'
 project(':capacitor-local-notifications').projectDir = new File('../node_modules/@capacitor/local-notifications/android')
