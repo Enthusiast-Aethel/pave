@@ -37,7 +37,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <LogoutProvider>
-        <div className="app-frame mx-auto flex min-h-dvh w-full max-w-[430px] flex-1 flex-col overflow-x-clip bg-surface">
+        <div className="flex min-h-dvh w-full flex-col overflow-x-clip bg-surface">
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route element={<PublicOnly />}>

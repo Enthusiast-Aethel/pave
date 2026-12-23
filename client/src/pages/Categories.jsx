@@ -296,7 +296,7 @@ export default function Categories() {
           aria-modal="true"
         >
           <div
-            className="w-full max-w-[430px] rounded-t-2xl bg-white px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
+                      className="w-full rounded-t-2xl bg-white px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-4 h-1.5 w-11 rounded-full bg-slate-200" />

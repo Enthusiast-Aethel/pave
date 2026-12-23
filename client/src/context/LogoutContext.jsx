@@ -54,7 +54,7 @@ export function LogoutProvider({ children }) {
           aria-labelledby="logout-sheet-title"
         >
           <div
-            className="w-full max-w-[430px] rounded-t-3xl bg-white px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-3 text-center shadow-2xl"
+                      className="w-full rounded-t-3xl bg-white px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-3 text-center shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-5 h-1.5 w-11 rounded-full bg-slate-200" />

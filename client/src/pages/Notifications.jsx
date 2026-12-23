@@ -128,7 +128,7 @@ export default function Notifications() {
         </p>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col px-4 pt-4">
+      <main className="flex w-full flex-1 flex-col px-4 pt-4">
         {/* Controls Row */}
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">

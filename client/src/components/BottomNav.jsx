@@ -53,7 +53,7 @@ export default function BottomNav() {
     <>
       <nav
         aria-label="Main navigation"
-        className="fixed bottom-0 left-1/2 z-40 flex h-16 w-full max-w-[430px] -translate-x-1/2 items-center justify-around rounded-none border-t border-slate-200/90 bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_10px_rgba(15,23,42,0.05)]"
+        className="fixed bottom-0 z-40 flex h-16 w-full items-center justify-around rounded-none border-t border-slate-200/90 bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_10px_rgba(15,23,42,0.05)]"
       >
         {tabs.map((tab) => {
           const { key, to, labelKey, fallback, icon: Icon, center } = tab;

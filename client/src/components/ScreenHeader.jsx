@@ -5,7 +5,7 @@ export default function ScreenHeader({ title, subtitle, rightSlot }) {
   const navigate = useNavigate();
 
   return (
-    <header className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-gradient-to-br from-[#10233a] via-[#173b51] to-brand-900 text-white shadow-[0_4px_12px_rgba(16,35,58,0.15)]">
+    <header className="fixed top-0 z-30 w-full bg-gradient-to-br from-[#10233a] via-[#173b51] to-brand-900 text-white shadow-[0_4px_12px_rgba(16,35,58,0.15)]">
       <div className="relative pt-[calc(1rem+env(safe-area-inset-top))] pb-5 px-5 overflow-hidden">
         {/* Concentric arcs */}
         <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border border-white/10" />

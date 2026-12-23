@@ -77,7 +77,7 @@ export default function Auth({ mode = "login" }) {
       </header>
 
       {/* Flat Body */}
-      <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-5">
+      <main className="flex w-full flex-1 flex-col px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-5">
         {/* Account Type Card */}
         <div className="mb-5 flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-[0_2px_8px_rgba(16,35,58,0.04)]">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-brand-700">

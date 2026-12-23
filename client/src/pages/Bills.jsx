@@ -355,19 +355,8 @@ export default function Bills() {
         </section>
       )}
 
-      {/* Frame-locked Add FAB */}
-      <div
-        style={{
-          position: "fixed",
-          bottom: "6rem",
-          left: "50%",
-          width: "min(100vw, 430px)",
-          transform: "translateX(-50%)",
-          zIndex: 30,
-          pointerEvents: "none",
-        }}
-        className="flex justify-end px-4"
-      >
+      {/* Full-width Add FAB */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-30 flex justify-end px-4">
         <button
           type="button"
           onClick={openNew}
@@ -387,7 +376,7 @@ export default function Bills() {
           aria-modal="true"
         >
           <div
-            className="w-full max-w-[430px] rounded-t-2xl bg-white px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
+                                className="w-full rounded-t-2xl bg-white px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Handle Pill */}

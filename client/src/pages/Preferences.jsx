@@ -85,7 +85,7 @@ export default function Preferences() {
         </p>
       </header>
 
-      <main className="mx-auto w-full max-w-[430px] space-y-5 px-4 pt-5">
+      <main className="w-full space-y-5 px-4 pt-5">
         <div>
           <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             {t("language_section")}
@@ -173,7 +173,7 @@ export default function Preferences() {
           aria-modal="true"
         >
           <div
-            className="w-full max-w-[430px] space-y-2.5 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))]"
+                      className="w-full space-y-2.5 px-3 pb-[calc(1rem+env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="overflow-hidden rounded-2xl bg-white shadow-xl">

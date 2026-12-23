@@ -144,7 +144,7 @@ export default function MenuSheet({ open, onClose, onLogout }) {
       aria-label={t("menu")}
     >
       <div
-        className="w-full max-w-[430px] rounded-t-3xl bg-white px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_32px_rgba(15,23,42,0.18)]"
+          className="w-full rounded-t-3xl bg-white px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_32px_rgba(15,23,42,0.18)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drag handle */}

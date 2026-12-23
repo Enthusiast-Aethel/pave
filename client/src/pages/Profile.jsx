@@ -77,7 +77,7 @@ export default function Profile() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[430px] space-y-4 px-4 pt-5">
+      <main className="w-full space-y-4 px-4 pt-5">
         {/* Menu Card */}
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_8px_rgba(16,35,58,0.04)]">
           <ul className="divide-y divide-slate-100">
@@ -127,7 +127,7 @@ export default function Profile() {
           aria-modal="true"
         >
           <div
-            className="w-full max-w-[430px] rounded-t-3xl bg-white px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-3 text-center shadow-2xl"
+                      className="w-full rounded-t-3xl bg-white px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-3 text-center shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-5 h-1.5 w-11 rounded-full bg-slate-200" />

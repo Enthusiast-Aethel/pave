@@ -18,7 +18,7 @@
   }
 }
 
-/* Mobile-only frame: app always centers in a 430px wide viewport */
+/* Full-width responsive app container */
 html,
 body {
   width: 100%;
@@ -32,24 +32,13 @@ body {
   overflow-x: clip;
 }
 
-#root,
-.app-frame {
+#root {
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   overflow-x: clip;
-}
-
-/* Subtle neutral background when viewport > 430px */
-@media (min-width: 431px) {
-  html {
-    background-color: #f0f2f5;
-  }
-  .app-frame {
-    box-shadow: 0 0 0 1000px #f0f2f5;
-  }
 }
 
 /* Prevent rubber-band pull on iOS/mobile */

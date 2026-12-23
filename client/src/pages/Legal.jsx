@@ -30,7 +30,7 @@ export default function Legal() {
         </p>
       </header>
 
-      <main className="mx-auto w-full max-w-[430px] space-y-4 px-4 pt-4">
+      <main className="w-full space-y-4 px-4 pt-4">
         <div className="flex items-center gap-1.5 rounded-2xl bg-slate-100/90 p-1">
           <button
             type="button"

@@ -136,7 +136,7 @@ export default function Home() {
       {/* Pinned Canopy */}
       <div
         ref={canopyRef}
-        className="fixed left-1/2 top-0 z-30 w-full max-w-[430px] -translate-x-1/2 bg-surface pb-3"
+        className="fixed inset-x-0 top-0 z-30 w-full bg-surface pb-3"
       >
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[196px] overflow-hidden bg-gradient-to-tl from-[#10233a] via-[#173b51] to-brand-900">
           <div className="absolute -right-14 -top-16 h-48 w-48 rounded-full border border-white/10" />
@@ -430,7 +430,7 @@ export default function Home() {
           aria-modal="true"
         >
           <div
-            className="w-full max-w-[430px] rounded-t-2xl bg-white px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
+            className="w-full rounded-t-2xl bg-white px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Handle Pill */}

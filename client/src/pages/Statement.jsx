@@ -440,19 +440,8 @@ export default function Statement() {
         </section>
       </div>
 
-      {/* Frame-locked Full Statement FAB */}
-      <div
-        style={{
-          position: "fixed",
-          bottom: "6rem",
-          left: "50%",
-          width: "min(100vw, 430px)",
-          transform: "translateX(-50%)",
-          zIndex: 30,
-          pointerEvents: "none",
-        }}
-        className="flex justify-end px-4"
-      >
+      {/* Full-width Full Statement FAB */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-30 flex justify-end px-4">
         <button
           id="full-statement-sheet-trigger"
           type="button"
@@ -473,8 +462,7 @@ export default function Statement() {
           aria-modal="true"
         >
           <div
-            style={{ width: "min(100vw, 430px)" }}
-            className="rounded-t-2xl bg-white px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
+                      className="w-full rounded-t-2xl bg-white px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mx-auto mb-4 h-1.5 w-11 rounded-full bg-slate-200" />

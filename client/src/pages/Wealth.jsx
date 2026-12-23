@@ -330,19 +330,8 @@ export default function Wealth() {
         )}
       </section>
 
-      {/* Frame-locked Add FAB */}
-      <div
-        style={{
-          position: "fixed",
-          bottom: "6rem",
-          left: "50%",
-          width: "min(100vw, 430px)",
-          transform: "translateX(-50%)",
-          zIndex: 30,
-          pointerEvents: "none",
-        }}
-        className="flex justify-end px-4"
-      >
+      {/* Full-width Add FAB */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-30 flex justify-end px-4">
         <button
           type="button"
           onClick={openNew}

@@ -128,7 +128,7 @@ export default function ChangePassword() {
         </p>
       </header>
 
-      <main className="mx-auto w-full max-w-[430px] px-4 pt-5">
+      <main className="w-full px-4 pt-5">
         <form onSubmit={handleSubmit} className="space-y-3">
           <PasswordCard
             label={t("old_password")}

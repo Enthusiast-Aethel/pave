@@ -66,7 +66,7 @@ export default function Security() {
         </p>
       </header>
 
-      <main className="mx-auto w-full max-w-[430px] px-4 pt-5">
+      <main className="w-full px-4 pt-5">
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_8px_rgba(16,35,58,0.04)]">
           <ul className="divide-y divide-slate-100">
             <li className="flex items-center justify-between gap-3 px-4 py-3.5">
