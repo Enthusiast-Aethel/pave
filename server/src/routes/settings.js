@@ -91,6 +91,8 @@ router.get("/rule", async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
+});
+
 // GET /api/settings/insights - Spending insights & month-end forecast
 router.get("/insights", async (req, res) => {
   try {
@@ -172,7 +174,7 @@ router.get("/insights", async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
-});
+
 // GET /api/settings/health-score - Financial Health Score calculation
 router.get("/health-score", async (req, res) => {
   try {

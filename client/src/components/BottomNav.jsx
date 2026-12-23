@@ -1,47 +1,105 @@
-import { NavLink } from "react-router-dom";
-import { ArrowLeftRight, Home, Landmark, PieChart, Search, User } from "lucide-react";
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import {
+  ArrowLeftRight,
+  FileText,
+  Home,
+  LayoutGrid,
+  TrendingUp,
+} from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { useLogoutSheet } from "../context/LogoutContext";
+import TransactPopup from "./TransactPopup";
+import MenuSheet from "./MenuSheet";
 
 const tabs = [
-  { to: "/", label: "Home", icon: Home },
-  { to: "/transactions", label: "Transact", icon: ArrowLeftRight },
-  { to: "/budget", label: "Explore", icon: PieChart },
-  { to: "/wealth", label: "Wealth", icon: Landmark },
-  { to: "/profile", label: "Account", icon: User },
+  { key: "home", to: "/", labelKey: "home", fallback: "Home", icon: Home },
+  { key: "statement", to: "/statement", labelKey: "statement", fallback: "Statement", icon: FileText },
+  { key: "transact", to: null, labelKey: "transact", fallback: "Transact", icon: ArrowLeftRight, center: true },
+  { key: "insights", to: "/insights", labelKey: "insights", fallback: "Insights", icon: TrendingUp },
+  { key: "menu", to: null, labelKey: "menu", fallback: "Menu", icon: LayoutGrid },
 ];
 
 export default function BottomNav() {
+  const [transactOpen, setTransactOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { t } = useLanguage();
+  const { openLogoutSheet } = useLogoutSheet();
+
+  const handleTabClick = (tab) => {
+    if (tab.key === "transact") {
+      setMenuOpen(false);
+      setTransactOpen(true);
+      return;
+    }
+    if (tab.key === "menu") {
+      setTransactOpen(false);
+      setMenuOpen(true);
+      return;
+    }
+    setTransactOpen(false);
+    setMenuOpen(false);
+    navigate(tab.to);
+  };
+
+  const handleLogoutClick = () => {
+    setMenuOpen(false);
+    openLogoutSheet();
+  };
+
   return (
-    <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-20 flex w-full justify-around rounded-t-2xl border-t border-slate-100 bg-white/95 px-2 pb-[calc(env(safe-area-inset-bottom)+0.35rem)] pt-2 shadow-[0_-8px_28px_rgba(21,35,49,0.1)] backdrop-blur">
-      {tabs.map(({ to, label, icon: Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={to === "/"}
-          className={({ isActive }) => {
-            const isExplore = to === "/budget";
-            return `flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-1 pb-1.5 text-[10px] font-semibold transition-colors ${
-              isActive ? "text-brand-700" : "text-slate-400"
-            } ${isExplore ? "relative -mt-5" : "pt-1.5"}`;
-          }}
-        >
-          {({ isActive }) => (
-            <>
-              {to === "/budget" ? (
-                <span className={`flex h-12 w-12 items-center justify-center rounded-full text-white shadow-[0_6px_16px_rgba(20,54,94,0.28)] ring-4 ring-white transition ${
-                  isActive ? "bg-[#174b86]" : "bg-[#1d5b9e]"
-                }`}>
-                  <Search size={22} strokeWidth={2.2} />
-                </span>
-              ) : (
-                <span className={`flex h-8 w-10 items-center justify-center rounded-xl transition-colors ${isActive ? "bg-brand-50" : ""}`}>
-                  <Icon size={20} strokeWidth={isActive ? 2.4 : 1.8} />
-                </span>
-              )}
-              {label}
-            </>
-          )}
-        </NavLink>
-      ))}
-    </nav>
+    <>
+      <nav
+        aria-label="Main navigation"
+        className="fixed bottom-0 left-1/2 z-40 flex h-16 w-full max-w-[430px] -translate-x-1/2 items-center justify-around rounded-none border-t border-slate-200/90 bg-white px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_10px_rgba(15,23,42,0.05)]"
+      >
+        {tabs.map((tab) => {
+          const { key, to, labelKey, fallback, icon: Icon, center } = tab;
+          const label = t(labelKey, fallback);
+          const isActive =
+            (to && pathname === to) ||
+            (key === "statement" && pathname === "/transactions") ||
+            (key === "transact" && transactOpen) ||
+            (key === "menu" && menuOpen);
+
+          if (center) {
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => handleTabClick(tab)}
+                aria-label={label}
+                className="relative z-10 -mt-3 flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border-0 bg-gradient-to-br from-[#10233a] via-[#173b51] to-brand-900 text-white shadow-[0_4px_12px_rgba(16,35,58,0.28)] ring-0 outline-none transition active:scale-95"
+              >
+                <Icon size={22} strokeWidth={2.2} />
+              </button>
+            );
+          }
+
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleTabClick(tab)}
+              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-1 text-[10px] font-semibold uppercase tracking-tight transition-colors ${
+                isActive ? "text-brand-700" : "text-slate-500 hover:text-slate-700"
+              }`}
+            >
+              <Icon size={19} strokeWidth={1.8} />
+              <span className="truncate">{label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      <TransactPopup open={transactOpen} onClose={() => setTransactOpen(false)} />
+      <MenuSheet
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onLogout={handleLogoutClick}
+      />
+    </>
   );
 }

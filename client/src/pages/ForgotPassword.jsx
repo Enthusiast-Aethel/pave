@@ -1,93 +1,120 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Mail, CheckCircle, AlertCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { AlertCircle, CheckCircle, ChevronLeft, User } from "lucide-react";
 import api from "../api";
+import { useLanguage } from "../context/LanguageContext";
 import { inputCls, labelCls } from "../utils/ui";
 
 export default function ForgotPassword() {
-  const navigate = useNavigate();
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [message, setMessage] = useState("");
 
   async function submit(e) {
     e.preventDefault();
-    if (!email.trim()) return setMessage("Enter your email address");
+    if (!email.trim()) {
+      setStatus("error");
+      setMessage(t("err_enter_email_address"));
+      return;
+    }
 
     setStatus("loading");
     setMessage("");
     try {
       await api.post("/auth/forgot-password", { email });
       setStatus("success");
-      setMessage("If that email exists, a reset link has been sent");
+      setMessage(t("reset_sent_body"));
     } catch (err) {
       setStatus("error");
-      setMessage(err.response?.data?.message || "Could not send reset link. Please try again.");
+      setMessage(err.response?.data?.message || t("reset_send_error"));
     }
   }
 
   return (
     <div className="flex min-h-dvh flex-col bg-surface">
-      <section className="relative flex min-h-[270px] flex-col bg-gradient-to-br from-[#10233a] via-[#174b58] to-brand-700 px-6 pb-14 pt-[calc(1.75rem+env(safe-area-inset-top))] text-white">
-        <div className="pointer-events-none absolute -right-16 top-6 h-52 w-52 rounded-full border border-white/10" />
-        <Link to="/login" aria-label="Back to login" className="relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 backdrop-blur">
-          <ArrowLeft size={19} />
-        </Link>
-        <div className="relative mt-auto">
-          <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-white/80">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 text-xs font-bold">P</span>
-            Pave
-          </div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Reset your password</h1>
-          <p className="mt-2 max-w-xs text-sm leading-6 text-white/75">
-            Enter your email and we'll send you a link to create a new password.
-          </p>
-        </div>
-      </section>
+      {/* Compact Canopy Header */}
+      <header className="relative overflow-hidden bg-gradient-to-br from-[#10233a] via-[#173b51] to-brand-900 px-5 pb-6 pt-[calc(1.25rem+env(safe-area-inset-top))] text-white">
+        <div className="pointer-events-none absolute -right-14 -top-16 h-48 w-48 rounded-full border border-white/10" />
+        <div className="pointer-events-none absolute -right-4 -top-6 h-32 w-32 rounded-full border border-white/10" />
 
-      <main className="relative -mt-7 flex-1 rounded-t-[2rem] bg-white px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-7 shadow-[0_-12px_36px_rgba(12,30,43,0.1)]">
-        <div className="mx-auto mb-6 h-1 w-10 rounded-full bg-slate-200" />
-        <h2 className="text-lg font-bold text-ink">Forgot Password</h2>
-        <p className="mb-5 mt-1 text-sm text-slate-500">We'll email you a secure link to reset your password.</p>
+        <div className="relative flex items-center gap-2.5">
+          <Link
+            to="/login"
+            aria-label={t("back_to_sign_in")}
+            className="-ml-1.5 flex h-8 w-8 items-center justify-center rounded-full text-white/90 transition hover:bg-white/10"
+          >
+            <ChevronLeft size={20} />
+          </Link>
+          <h1 className="text-base font-bold tracking-tight">
+            {t("reset_password_title")}
+          </h1>
+        </div>
+
+        <p className="relative mt-2.5 text-xs text-white/75">
+          {t("reset_password_sub")}
+        </p>
+      </header>
+
+      {/* Flat Body */}
+      <main className="mx-auto flex w-full max-w-[430px] flex-1 flex-col px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-5">
+        {/* Account Type Card */}
+        <div className="mb-5 flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-[0_2px_8px_rgba(16,35,58,0.04)]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-brand-700">
+            <User size={18} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              {t("account_type")}
+            </p>
+            <p className="text-sm font-bold text-ink">{t("member")}</p>
+          </div>
+        </div>
 
         {status === "success" ? (
           <div className="space-y-4">
-            <div className="flex items-center gap-3 rounded-2xl bg-green-50 p-4">
-              <CheckCircle className="h-8 w-8 shrink-0 text-green-600" />
-              <div>
-                <p className="font-semibold text-green-800">Check your email</p>
-                <p className="text-sm text-green-700">{message}</p>
+            <div className="flex items-start gap-3 rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-4">
+              <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" />
+              <div className="text-xs">
+                <p className="font-bold text-ink">{t("reset_sent_title")}</p>
+                <p className="mt-0.5 text-slate-600">{message}</p>
               </div>
             </div>
-            <p className="text-sm text-slate-500 text-center">
-              Didn't receive it?{" "}
-              <button onClick={() => { setStatus("idle"); setMessage(""); }} className="font-semibold text-brand-700 underline">
-                Try again
-              </button>
-            </p>
-            <Link to="/login" className="block mt-4 w-full rounded-2xl bg-brand-700 py-4 text-sm font-bold text-white text-center">
-              Back to Sign In
+
+            <button
+              type="button"
+              onClick={() => {
+                setStatus("idle");
+                setMessage("");
+              }}
+              className="w-full rounded-2xl border border-slate-200 bg-white py-3.5 text-xs font-semibold text-ink transition hover:bg-slate-50"
+            >
+              {t("send_another_link")}
+            </button>
+
+            <Link
+              to="/login"
+              className="flex w-full items-center justify-center rounded-2xl bg-gradient-to-br from-[#10233a] via-[#173b51] to-brand-900 py-3.5 text-xs font-bold uppercase tracking-wide text-white shadow-[0_6px_16px_rgba(16,35,58,0.18)]"
+            >
+              {t("back_to_sign_in")}
             </Link>
           </div>
         ) : (
           <form onSubmit={submit}>
-            <label className={labelCls}>Email</label>
-            <div className="relative mb-4 mt-1">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><Mail size={18} /></span>
-              <input
-                type="email"
-                className={`${inputCls} rounded-xl border-slate-200 bg-slate-50/60 pl-10 focus:border-brand-500 focus:ring-2 focus:ring-brand-100`}
-                value={email}
-                autoComplete="email"
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                disabled={status === "loading"}
-              />
-            </div>
+            <label className={labelCls}>{t("email_address")}</label>
+            <input
+              type="email"
+              className={`${inputCls} mb-4 rounded-xl border-slate-200 bg-white focus:border-brand-700 focus:ring-2 focus:ring-brand-100`}
+              value={email}
+              autoComplete="email"
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              disabled={status === "loading"}
+            />
 
             {message && (
-              <p className={`mb-3 text-sm ${status === "error" ? "text-red-500" : "text-green-600"}`}>
-                {status === "error" && <AlertCircle className="inline h-4 w-4 mr-1" />}
+              <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-rose-600">
+                <AlertCircle className="h-4 w-4 shrink-0" />
                 {message}
               </p>
             )}
@@ -95,17 +122,22 @@ export default function ForgotPassword() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="mt-2 w-full rounded-2xl bg-brand-700 py-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(15,107,74,0.18)] transition active:scale-[0.99] disabled:opacity-60"
+              className="mt-1 w-full rounded-2xl bg-gradient-to-br from-[#10233a] via-[#173b51] to-brand-900 py-3.5 text-xs font-bold uppercase tracking-wide text-white shadow-[0_6px_16px_rgba(16,35,58,0.18)] transition active:scale-[0.99] disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none"
             >
-              {status === "loading" ? "Sending…" : "Send Reset Link"}
+              {status === "loading" ? t("sending") : t("proceed")}
             </button>
           </form>
         )}
 
-        <p className="mt-5 text-center text-sm text-slate-500">
-          Remember your password?{" "}
-          <Link to="/login" className="font-semibold text-brand-700">Sign in</Link>
-        </p>
+        <div className="mt-7 text-xs">
+          <p className="text-slate-500">{t("remember_password")}</p>
+          <Link
+            to="/login"
+            className="mt-0.5 inline-block font-semibold text-brand-700 underline underline-offset-2"
+          >
+            {t("sign_in_link")}
+          </Link>
+        </div>
       </main>
     </div>
   );
